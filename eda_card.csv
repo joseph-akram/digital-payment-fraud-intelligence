@@ -1,0 +1,9 @@
+card_network,card_funding,total_tx,fraud_tx,fraud_rate_pct
+visa,debit,301023,7669,2.5476
+mastercard,debit,138415,2985,2.1566
+visa,credit,83732,5704,6.8122
+mastercard,credit,50772,3511,6.9152
+american express,credit,8175,234,2.8624
+discover,credit,6304,500,7.9315
+discover,debit,347,14,4.0346
+american express,debit,144,5,3.4722
