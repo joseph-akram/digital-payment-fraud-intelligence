@@ -1,0 +1,8 @@
+{
+  "total_transactions": 590540,
+  "identity_records": 144233,
+  "fraud_transactions": 20663,
+  "fraud_rate_pct": 3.499,
+  "total_fraud_exposure_usd": 3083844.86,
+  "engineered_feature_count": 71
+}
