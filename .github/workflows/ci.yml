@@ -1,0 +1,54 @@
+name: Validate Project
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify files, Python syntax, JSON, and Notebooks
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, py_compile, sys
+
+          root = pathlib.Path(".")
+          required = [
+              "README.md",
+              "LICENSE",
+              "app.py",
+              "dataset_summary.json",
+              "digital_payment_fraud_intelligence_final.ipynb",
+          ]
+          missing = [p for p in required if not (root / p).exists()]
+          if missing:
+              print("Missing:", missing)
+              sys.exit(1)
+
+          # Check Python syntax for app.py
+          py_compile.compile("app.py", doraise=True)
+
+          # Check JSON validity
+          json.loads((root / "dataset_summary.json").read_text(encoding="utf-8"))
+
+          # Check all notebooks
+          notebooks = list(root.rglob("*.ipynb"))
+          assert notebooks, "No notebooks found"
+          for nb in notebooks:
+              data = json.loads(nb.read_text(encoding="utf-8"))
+              assert "cells" in data, f"Invalid notebook: {nb}"
+
+          print(f"All checks passed! Verified app.py, JSON, and {len(notebooks)} notebooks.")
+          EOF
