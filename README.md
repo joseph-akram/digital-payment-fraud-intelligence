@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ Digital Payment Fraud Intelligence
+# 🛡️ FinTrace Digital Payment Fraud Intelligence
 
 **Distributed Big Data Analytics, Spark ML Benchmarking & Real Time Risk Scoring**
 
